@@ -1,0 +1,632 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <!--=============== FAVICON ===============-->
+  <link rel="shortcut icon" href="assets/img/favicon.png" type="image/x-icon">
+
+  <!--=============== REMIX ICONS ===============-->
+  <link href="https://cdn.jsdelivr.net/npm/remixicon@2.5.0/fonts/remixicon.css" rel="stylesheet">
+
+  <!--=============== CSS ===============-->
+  <link rel="stylesheet" href="assets/css/styles.css">
+
+  <title>Product Details - Fyne Green</title>
+
+  <style>
+    .details-section {
+      padding: 7.5rem 0 4rem;
+    }
+
+    .details__container {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 3rem;
+      align-items: center;
+      background-color: var(--container-color);
+      padding: 3rem 2rem;
+      border-radius: 2rem;
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.05);
+    }
+
+    @media screen and (min-width: 768px) {
+      .details__container {
+        grid-template-columns: 1fr 1.2fr;
+        padding: 4rem 3rem;
+      }
+    }
+
+    .details__img-wrapper {
+      position: relative;
+      background-color: var(--first-color-lighten);
+      border-radius: 1.5rem;
+      padding: 2rem;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      overflow: hidden;
+    }
+
+    .details__img {
+      max-height: 400px;
+      transition: transform 0.4s;
+    }
+
+    .details__img-wrapper:hover .details__img {
+      transform: scale(1.05);
+    }
+
+    .details__data {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .details__category {
+      font-size: var(--small-font-size);
+      color: var(--first-color);
+      text-transform: uppercase;
+      font-weight: 700;
+      letter-spacing: 1px;
+      margin-bottom: 0.5rem;
+    }
+
+    .details__title {
+      font-size: var(--h1-font-size);
+      color: var(--title-color);
+      margin-bottom: 0.5rem;
+    }
+
+    .details__scientific {
+      font-size: var(--normal-font-size);
+      color: var(--text-color-light);
+      font-style: italic;
+      margin-bottom: 1.25rem;
+    }
+
+    .details__price {
+      font-size: var(--h2-font-size);
+      color: var(--title-color);
+      font-weight: var(--font-semi-bold);
+      margin-bottom: 1.5rem;
+    }
+
+    .details__description {
+      font-size: var(--small-font-size);
+      color: var(--text-color);
+      line-height: 1.6;
+      margin-bottom: 2rem;
+    }
+
+    /* Care Metrics Grid */
+    .details__metrics {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1rem;
+      margin-bottom: 2.5rem;
+    }
+
+    .metric__card {
+      background-color: var(--body-color);
+      padding: 1rem;
+      border-radius: 1rem;
+      text-align: center;
+      border: 1px solid var(--first-color-lighten);
+      transition: .3s;
+    }
+
+    .metric__card:hover {
+      border-color: var(--first-color);
+      transform: translateY(-2px);
+    }
+
+    .metric__icon {
+      font-size: 1.5rem;
+      color: var(--first-color);
+      margin-bottom: 0.25rem;
+    }
+
+    .metric__label {
+      font-size: var(--tiny-font-size);
+      color: var(--text-color-light);
+      display: block;
+      margin-bottom: 0.15rem;
+    }
+
+    .metric__value {
+      font-size: var(--small-font-size);
+      color: var(--title-color);
+      font-weight: var(--font-medium);
+    }
+
+    /* Buttons */
+    .details__actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1rem;
+      align-items: center;
+    }
+
+    .details__back-btn {
+      background-color: transparent;
+      color: var(--title-color);
+      border: 2px solid var(--first-color-lighten);
+      padding: 1rem 1.75rem;
+      border-radius: .5rem;
+      font-weight: var(--font-medium);
+      display: inline-flex;
+      align-items: center;
+      column-gap: .5rem;
+      transition: .3s;
+    }
+
+    .details__back-btn:hover {
+      background-color: var(--first-color-lighten);
+      border-color: var(--first-color);
+    }
+
+    /* Related Products Section */
+    .related-section {
+      padding: 4rem 0;
+      border-top: 1px solid var(--first-color-lighten);
+    }
+
+    .related__title {
+      text-align: center;
+      margin-bottom: 3rem;
+    }
+  </style>
+</head>
+<body>
+  <!--==================== HEADER ====================-->
+  <header class="header" id="header">
+    <nav class="nav container">
+      <a href="index.html" class="nav__logo">
+        <i class="ri-leaf-line nav__logo-icon"></i> Fyne Green
+      </a>
+
+      <div class="nav__menu" id="nav-menu">
+        <ul class="nav__list">
+          <li class="nav__item">
+            <a href="index.html" class="nav__link">Home</a>
+          </li>
+          <li class="nav__item">
+            <a href="about.html" class="nav__link">About</a>
+          </li>
+          <li class="nav__item">
+            <a href="products.html" class="nav__link active-link">Products</a>
+          </li>
+          <li class="nav__item">
+            <a href="scanner.html" class="nav__link">AI Scanner</a>
+          </li>
+          <li class="nav__item">
+            <a href="faqs.html" class="nav__link">FAQs</a>
+          </li>
+          <li class="nav__item">
+            <a href="contact.html" class="nav__link">Contact Us</a>
+          </li>
+        </ul>
+
+        <div class="nav__close" id="nav-close">
+          <i class="ri-close-line"></i>
+        </div>
+      </div>
+
+      <div class="nav__btns">
+        <i class="ri-shopping-cart-line cart-icon" id="cart-icon"></i>
+        <div class="cart" id="cart">
+          <h2 class="cart-title">Your Cart</h2>
+          <div class="cart-content"></div>
+          <div class="cart-footer">
+            <h3>Total: $<span id="cart-total">0.00</span></h3>
+            <form action="/checkout" method="POST">
+              <button class="cart-checkout" id="checkout">Checkout</button>
+            </form>
+          </div>
+          <i class="ri-close-line cart-close" id="cart-close"></i>
+        </div>
+      </div>
+
+      <div class="nav__btns">
+        <!-- Theme change button -->
+        <i class="ri-moon-line change-theme" id="theme-button"></i>
+
+        <div class="nav__toggle" id="nav-toggle">
+          <i class="ri-menu-line"></i>
+        </div>
+      </div>
+    </nav>
+  </header>
+
+  <!--==================== MAIN CONTENT ====================-->
+  <main class="main">
+    <section class="details-section section container">
+      <div class="details__container">
+        <!-- Left Column: Image -->
+        <div class="details__img-wrapper">
+          <img src="assets/img/product1.png" alt="" id="product-img" class="details__img">
+        </div>
+
+        <!-- Right Column: Info -->
+        <div class="details__data">
+          <span class="details__category" id="product-category">Succulent</span>
+          <h1 class="details__title" id="product-title">Loading Plant...</h1>
+          <span class="details__scientific" id="product-scientific">Botanical Name</span>
+          
+          <div class="details__price" id="product-price">$0.00</div>
+          
+          <p class="details__description" id="product-description">
+            Loading description...
+          </p>
+
+          <!-- Care Metrics Grid -->
+          <div class="details__metrics">
+            <div class="metric__card">
+              <i class="ri-water-flash-line metric__icon"></i>
+              <span class="metric__label">Water</span>
+              <span class="metric__value" id="metric-water">-</span>
+            </div>
+            <div class="metric__card">
+              <i class="ri-sun-line metric__icon"></i>
+              <span class="metric__label">Light</span>
+              <span class="metric__value" id="metric-light">-</span>
+            </div>
+            <div class="metric__card">
+              <i class="ri-temp-hot-line metric__icon"></i>
+              <span class="metric__label">Temperature</span>
+              <span class="metric__value" id="metric-temp">-</span>
+            </div>
+          </div>
+
+          <!-- Actions -->
+          <div class="details__actions">
+            <button class="button button--flex add-to-cart" id="add-to-cart-btn" data-name="" data-price="">
+              Add to Cart <i class="ri-shopping-bag-line button__icon"></i>
+            </button>
+            <a href="products.html" class="details__back-btn">
+              <i class="ri-arrow-left-line"></i> Back to Shop
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!--==================== RELATED PRODUCTS ====================-->
+    <section class="related-section section container">
+      <h2 class="section__title-center related__title">You May Also Like</h2>
+      <div class="product__container grid" id="related-grid">
+        <!-- Rendered dynamically -->
+      </div>
+    </section>
+  </main>
+
+  <!--==================== FOOTER ====================-->
+  <footer class="footer section">
+    <div class="footer__container container grid">
+      <div class="footer__content">
+        <a href="index.html" class="footer__logo">
+          <i class="ri-leaf-line footer__logo-icon"></i> Fyne Green
+        </a>
+        <h3 class="footer__title">
+          Subscribe to our newsletter <br> to stay update
+        </h3>
+        <div class="footer__subscribe">
+          <input type="email" placeholder="Enter your email" class="footer__input">
+          <button class="button button--flex footer__button">
+            Subscribe <i class="ri-arrow-right-up-line button__icon"></i>
+          </button>
+        </div>
+      </div>
+
+      <div class="footer__content">
+        <h3 class="footer__title">Our Address</h3>
+        <ul class="footer__data">
+          <li class="footer__information">#22 Fyne Green</li>
+          <li class="footer__information">Bengaluru - 560001</li>
+          <li class="footer__information">+91 9986242791</li>
+        </ul>
+      </div>
+
+      <div class="footer__content">
+        <h3 class="footer__title">Contact Us</h3>
+        <ul class="footer__data">
+          <li class="footer__information">+91 9986242791</li>
+          <div class="footer__social">
+            <a href="https://www.facebook.com/" class="footer__social-link">
+              <i class="ri-facebook-fill"></i>
+            </a>
+            <a href="https://www.instagram.com/" class="footer__social-link">
+              <i class="ri-instagram-line"></i>
+            </a>
+            <a href="https://twitter.com/" class="footer__social-link">
+              <i class="ri-twitter-fill"></i>
+            </a>
+          </div>
+        </ul>
+      </div>
+
+      <div class="footer__content">
+        <h3 class="footer__title">We accept all credit cards</h3>
+        <div class="footer__cards">
+          <img src="assets/img/card1.png" alt="" class="footer__card">
+          <img src="assets/img/card2.png" alt="" class="footer__card">
+          <img src="assets/img/card3.png" alt="" class="footer__card">
+          <img src="assets/img/card4.png" alt="" class="footer__card">
+        </div>
+      </div>
+    </div>
+
+    <p class="footer__copy">&#169; Fyne Green. All rights reserved</p>
+  </footer>
+
+  <!--=============== SCROLL UP ===============-->
+  <a href="#" class="scrollup" id="scroll-up">
+    <i class="ri-arrow-up-fill scrollup__icon"></i>
+  </a>
+
+  <!--=============== MAIN JS ===============-->
+  <script src="assets/js/main.js"></script>
+
+  <!--=============== DETAILS SCRIPT ===============-->
+  <script>
+    // Products Database Matching index.html/products.html
+    const productsData = {
+      "1": {
+        name: "Cacti Plant",
+        scientific: "Cactaceae",
+        price: 19.99,
+        image: "assets/img/product1.png",
+        category: "cacti",
+        description: "A hardy desert plant that requires minimal watering and thrives in bright, direct sunlight. Perfect for windowsills and desks.",
+        watering: "Low",
+        light: "Bright Direct",
+        temperature: "18°C - 30°C"
+      },
+      "2": {
+        name: "Cactus Plant",
+        scientific: "Cactaceae Mammillaria",
+        price: 11.99,
+        image: "assets/img/product2.png",
+        category: "cactus",
+        description: "A compact ornamental cactus characterized by its ribbed shape and fine white spines. Excellent beginner houseplant.",
+        watering: "Very Low",
+        light: "Bright Direct",
+        temperature: "15°C - 32°C"
+      },
+      "3": {
+        name: "Aloe Vera Plant",
+        scientific: "Aloe barbadensis miller",
+        price: 7.99,
+        image: "assets/img/product3.png",
+        category: "aloe",
+        description: "A popular succulent known for its soothing gel-filled leaves. Ideal for sunny rooms and medicinal use.",
+        watering: "Low",
+        light: "Bright Indirect",
+        temperature: "15°C - 27°C"
+      },
+      "4": {
+        name: "Succulent Plant",
+        scientific: "Echeveria elegans",
+        price: 5.99,
+        image: "assets/img/product4.png",
+        category: "succulent",
+        description: "A small, rosette-shaped succulent with beautiful blue-green leaves. Adds a lovely touch to any small table setup.",
+        watering: "Low",
+        light: "Bright Light",
+        temperature: "15°C - 26°C"
+      },
+      "5": {
+        name: "Succulent Plant",
+        scientific: "Echeveria agavoides",
+        price: 10.99,
+        image: "assets/img/product5.png",
+        category: "succulent",
+        description: "A larger variety of succulent with thick, pointed leaves. Known for its structural beauty and low maintenance.",
+        watering: "Low",
+        light: "Bright Light",
+        temperature: "15°C - 28°C"
+      },
+      "6": {
+        name: "Green Plant",
+        scientific: "Peperomia obtusifolia",
+        price: 8.99,
+        image: "assets/img/product6.png",
+        category: "green",
+        description: "Featuring shiny, round leaves, this compact plant is ideal for home office desks and low-light areas.",
+        watering: "Medium",
+        light: "Indirect Light",
+        temperature: "18°C - 24°C"
+      },
+      "7": {
+        name: "Monstera Deliciosa",
+        scientific: "Monstera deliciosa",
+        price: 24.99,
+        image: "assets/img/monstera.png",
+        category: "green",
+        description: "The classic swiss cheese plant. Famous for its large, iconic fenestrated leaves that bring a tropical vibe.",
+        watering: "Medium",
+        light: "Bright Indirect",
+        temperature: "18°C - 30°C"
+      },
+      "8": {
+        name: "Snake Plant",
+        scientific: "Sansevieria trifasciata",
+        price: 18.99,
+        image: "assets/img/snake_plant.png",
+        category: "green",
+        description: "One of the toughest houseplants available. Purifies the air and survives in low light and drought conditions.",
+        watering: "Low",
+        light: "Low to Bright",
+        temperature: "15°C - 29°C"
+      },
+      "9": {
+        name: "Peace Lily",
+        scientific: "Spathiphyllum",
+        price: 14.99,
+        image: "assets/img/peace_lily.png",
+        category: "green",
+        description: "Features elegant white sail-like flowers and lush dark green leaves. Notoriously expressive when thirsty.",
+        watering: "High",
+        light: "Medium Indirect",
+        temperature: "18°C - 27°C"
+      },
+      "10": {
+        name: "ZZ Plant",
+        scientific: "Zamioculcas zamiifolia",
+        price: 16.99,
+        image: "assets/img/zz_plant.png",
+        category: "green",
+        description: "Waxy, shiny leaves that reflect light. It grows well in low-light corridors and requires very little care.",
+        watering: "Low",
+        light: "Low to Medium",
+        temperature: "16°C - 26°C"
+      },
+      "11": {
+        name: "Venus Flytrap",
+        scientific: "Dionaea muscipula",
+        price: 29.99,
+        image: "assets/img/venus_flytrap.png",
+        category: "green",
+        description: "A fascinating carnivorous plant that captures insects with its quick-closing leaf traps.",
+        watering: "High",
+        light: "Direct Sun",
+        temperature: "10°C - 32°C"
+      }
+    };
+
+    document.addEventListener('DOMContentLoaded', () => {
+      // Get product ID from URL query parameters
+      const urlParams = new URLSearchParams(window.location.search);
+      const productId = urlParams.get('id') || '1'; // Fallback to product 1
+      
+      const product = productsData[productId];
+      
+      if (product) {
+        // Update document title
+        document.title = `${product.name} - Fyne Green`;
+        
+        // Populate DOM elements
+        document.getElementById('product-img').src = product.image;
+        document.getElementById('product-img').alt = product.name;
+        document.getElementById('product-title').textContent = product.name;
+        document.getElementById('product-scientific').textContent = product.scientific;
+        document.getElementById('product-category').textContent = product.category;
+        document.getElementById('product-price').textContent = `$${product.price.toFixed(2)}`;
+        document.getElementById('product-description').textContent = product.description;
+        
+        document.getElementById('metric-water').textContent = product.watering;
+        document.getElementById('metric-light').textContent = product.light;
+        document.getElementById('metric-temp').textContent = product.temperature;
+        
+        // Update Add to Cart button attributes
+        const addToCartBtn = document.getElementById('add-to-cart-btn');
+        addToCartBtn.setAttribute('data-name', product.name);
+        addToCartBtn.setAttribute('data-price', product.price);
+        
+        // Render Related Products
+        renderRelated(productId, product.category);
+      } else {
+        document.getElementById('product-title').textContent = 'Product Not Found';
+      }
+      
+      // Function to render related products
+      function renderRelated(currentId, category) {
+        const relatedGrid = document.getElementById('related-grid');
+        relatedGrid.innerHTML = '';
+        
+        // Filter out current product, match category if possible, select up to 3
+        const keys = Object.keys(productsData).filter(key => key !== currentId);
+        const relatedKeys = keys
+          .filter(key => productsData[key].category === category)
+          .slice(0, 3);
+          
+        // Fill up to 3 if not enough matching category
+        while (relatedKeys.length < 3 && keys.length > 0) {
+          const nextKey = keys.pop();
+          if (!relatedKeys.includes(nextKey)) {
+            relatedKeys.push(nextKey);
+          }
+        }
+        
+        relatedKeys.forEach(key => {
+          const item = productsData[key];
+          const cardHtml = `
+            <article class="product__card">
+              <div class="product__circle"></div>
+              <a href="product-details.html?id=${key}" class="product__card-link">
+                <img src="${item.image}" alt="${item.name}" class="product__img">
+                <h3 class="product__title">${item.name}</h3>
+              </a>
+              <span class="product__price">$${item.price.toFixed(2)}</span>
+              <button class="button--flex product__button add-to-cart" data-name="${item.name}" data-price="${item.price}">
+                <i class="ri-shopping-bag-line"></i>
+              </button>
+            </article>
+          `;
+          relatedGrid.insertAdjacentHTML('beforeend', cardHtml);
+        });
+        
+        // Re-bind click event listeners to new add-to-cart buttons inside the related products
+        bindCartEvents();
+      }
+
+      function bindCartEvents() {
+        // Select all add-to-cart buttons on the page (both main details and related products)
+        const addToCartBtns = document.querySelectorAll(".add-to-cart, .product__button");
+        addToCartBtns.forEach(button => {
+          // Prevent multiple binding issues
+          button.replaceWith(button.cloneNode(true));
+        });
+        
+        // Re-query and bind logic
+        const updatedBtns = document.querySelectorAll(".add-to-cart, .product__button");
+        updatedBtns.forEach(button => {
+          button.addEventListener("click", () => {
+            let name = button.getAttribute("data-name");
+            let priceVal = button.getAttribute("data-price");
+            
+            if (!name || !priceVal) {
+              const card = button.closest(".product__card");
+              if (card) {
+                const titleEl = card.querySelector(".product__title");
+                const priceEl = card.querySelector(".product__price");
+                if (titleEl) name = titleEl.textContent.trim();
+                if (priceEl) {
+                  priceVal = priceEl.textContent.replace(/[^0-9.]/g, "");
+                }
+              }
+            }
+            
+            const price = parseFloat(priceVal);
+            if (name && !isNaN(price)) {
+              // Call existing global addToCart logic from main.js if accessible
+              if (window.addToCart) {
+                window.addToCart(name, price);
+              } else {
+                // Fallback direct storage implementation
+                let cartItems = JSON.parse(localStorage.getItem("cartItems")) || [];
+                let existingItem = cartItems.find(item => item.name === name);
+                if (existingItem) {
+                  existingItem.quantity++;
+                } else {
+                  cartItems.push({ name, price, quantity: 1 });
+                }
+                localStorage.setItem("cartItems", JSON.stringify(cartItems));
+                
+                // Trigger global update cart from main.js
+                if (window.updateCart) {
+                  window.updateCart();
+                }
+                if (window.showToast) {
+                  window.showToast(`Added ${name} to cart!`);
+                }
+              }
+            }
+          });
+        });
+      }
+    });
+  </script>
+</body>
+</html>

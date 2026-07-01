@@ -101,6 +101,10 @@ document.addEventListener("DOMContentLoaded", () => {
         showToast(`Added ${name} to cart!`);
     }
 
+    window.addToCart = addToCart;
+    window.updateCart = updateCart;
+    window.showToast = showToast;
+
     function updateCart() {
         localStorage.setItem("cartItems", JSON.stringify(cartItems));
 

@@ -1231,3 +1231,14 @@ the website, in dark theme
   font-size: var(--small-font-size);
   font-weight: var(--font-medium);
 }
+
+/*=============== PRODUCT CARD LINK ===============*/
+.product__card-link {
+  display: block;
+  color: inherit;
+  text-decoration: none;
+}
+
+.product__card-link:hover .product__title {
+  color: var(--first-color);
+}
