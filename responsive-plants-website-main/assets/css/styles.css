@@ -582,18 +582,6 @@ the website, in dark theme
 
 /*=============== PRODUCTS ===============*/
 
-#filter-container{
-  padding:20px;
-  text-align:center;
-}
-
-#searchInput{
-  padding:8px;
-  margin-right:10px;
-}
-#categorySelect{
-  padding:8px;
-}
 .product__description{
   text-align: center;
 }
@@ -1241,4 +1229,92 @@ the website, in dark theme
 
 .product__card-link:hover .product__title {
   color: var(--first-color);
+}
+
+/*=============== PRODUCTS FILTER ===============*/
+.products__filter {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 1rem;
+  margin-top: 2rem;
+  margin-bottom: 3.5rem;
+}
+
+@media screen and (min-width: 576px) {
+  .products__filter {
+    flex-direction: row;
+    gap: 1.5rem;
+  }
+}
+
+.products__search-box,
+.products__select-box {
+  position: relative;
+  width: 100%;
+  max-width: 320px;
+}
+
+.products__search-icon,
+.products__select-icon {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  font-size: 1.2rem;
+  color: var(--first-color);
+  pointer-events: none;
+}
+
+.products__search-icon {
+  left: 1rem;
+}
+
+.products__select-icon {
+  left: 1rem;
+}
+
+.products__search-input,
+.products__select {
+  width: 100%;
+  background-color: var(--container-color);
+  color: var(--title-color);
+  border: 2px solid var(--first-color-lighten);
+  padding: .85rem 1rem .85rem 2.75rem;
+  border-radius: .75rem;
+  font-size: var(--small-font-size);
+  font-family: var(--body-font);
+  outline: none;
+  transition: border-color .3s, box-shadow .3s;
+}
+
+.products__search-input::placeholder {
+  color: var(--text-color-light);
+}
+
+.products__search-input:focus,
+.products__select:focus {
+  border-color: var(--first-color);
+  box-shadow: 0 4px 12px rgba(16, 185, 129, 0.1);
+}
+
+.products__select {
+  cursor: pointer;
+  appearance: none;
+  -webkit-appearance: none;
+  -moz-appearance: none;
+  padding-right: 2.5rem;
+}
+
+/* Custom dropdown chevron icon for select */
+.products__select-box::after {
+  content: '\ea4c'; /* remixicon ri-arrow-down-s-line */
+  font-family: 'remixicon';
+  position: absolute;
+  right: 1rem;
+  top: 50%;
+  transform: translateY(-50%);
+  color: var(--text-color-light);
+  pointer-events: none;
+  font-size: 1.2rem;
 }

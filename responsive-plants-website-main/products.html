@@ -67,16 +67,23 @@
       <p class="product__description">
         Here are some selected plants from our showroom, all are in excellent shape and have a long life span. Buy and enjoy best quality.
       </p>
-        <div id="filter-container">
-            <input type="text" id="searchInput" placeholder="Search products...">
-            <select id="categorySelect">
-              <option value="all">All Categories</option>
-              <option value="cacti">Cacti</option>
-              <option value="cactus">Cactus</option>
-              <option value="aloe">Aloe Vera</option>
-              <option value="succulent">Succulent</option>
-              <option value="green">Green</option>
-            </select>
+        <div class="products__filter" id="filter-container">
+            <div class="products__search-box">
+                <i class="ri-search-line products__search-icon"></i>
+                <input type="text" id="searchInput" class="products__search-input" placeholder="Search plants...">
+            </div>
+            
+            <div class="products__select-box">
+                <i class="ri-filter-3-line products__select-icon"></i>
+                <select id="categorySelect" class="products__select">
+                  <option value="all">All Categories</option>
+                  <option value="cacti">Cacti</option>
+                  <option value="cactus">Cactus</option>
+                  <option value="aloe">Aloe Vera</option>
+                  <option value="succulent">Succulent</option>
+                  <option value="green">Green Leafy</option>
+                </select>
+            </div>
         </div>
       <div class="product__container grid">
         <!-- Product 1 -->
