@@ -46,6 +46,17 @@ document.addEventListener("DOMContentLoaded", () => {
 let cartItems = JSON.parse(localStorage.getItem("cartItems")) || [];
 
 document.addEventListener("DOMContentLoaded", () => {
+    // Combine multiple nav__btns containers into one for perfect alignment
+    const navBtns = document.querySelectorAll(".nav__btns");
+    if (navBtns.length > 1) {
+        const first = navBtns[0];
+        const second = navBtns[1];
+        while (second.firstChild) {
+            first.appendChild(second.firstChild);
+        }
+        second.remove();
+    }
+
     let addToCartButtons = document.querySelectorAll(".add-to-cart");
     if (addToCartButtons.length === 0) {
         addToCartButtons = document.querySelectorAll(".product__card .product__button");
