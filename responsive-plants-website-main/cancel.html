@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <!-- Favicon -->
+  <link rel="shortcut icon" href="assets/img/favicon.png" type="image/x-icon">
+  <!-- Remix Icons -->
+  <link href="https://cdn.jsdelivr.net/npm/remixicon@2.5.0/fonts/remixicon.css" rel="stylesheet">
+  <!-- CSS -->
+  <link rel="stylesheet" href="assets/css/styles.css">
+  <title>Payment Cancelled - Fyne Green</title>
+  <style>
+    .header {
+      height: 3.5rem !important;
+      box-shadow: 0 2px 4px rgba(0,0,0,0.02);
+    }
+    .nav {
+      height: 3.5rem !important;
+    }
+    .payment-container {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      min-height: calc(100vh - 160px);
+      padding: 2rem;
+      margin-top: 4.5rem; /* Push down to avoid being hidden behind fixed nav */
+    }
+    .payment-icon {
+      font-size: 5rem;
+      color: #e74c3c;
+      margin-bottom: 1.5rem;
+      animation: scaleUp 0.6s ease-in-out;
+    }
+    .payment-title {
+      font-size: var(--h1-font-size);
+      color: var(--title-color);
+      margin-bottom: 1rem;
+    }
+    .payment-message {
+      font-size: var(--normal-font-size);
+      color: var(--text-color);
+      max-width: 400px;
+      margin-bottom: 2rem;
+    }
+    .payment-button {
+      display: inline-flex;
+      align-items: center;
+      column-gap: .5rem;
+      background-color: var(--first-color);
+      color: #FFF;
+      padding: 1rem 1.75rem;
+      border-radius: .5rem;
+      font-weight: var(--font-medium);
+      transition: .3s;
+    }
+    .payment-button:hover {
+      background-color: var(--first-color-alt);
+    }
+    @keyframes scaleUp {
+      0% { transform: scale(0); }
+      100% { transform: scale(1); }
+    }
+  </style>
+</head>
+<body>
+  <!-- HEADER -->
+  <header class="header scroll-header" id="header">
+    <nav class="nav container">
+      <a href="index.html" class="nav__logo">
+        <i class="ri-leaf-line nav__logo-icon"></i> Fyne Green
+      </a>
+    </nav>
+  </header>
+
+  <main class="main">
+    <div class="payment-container container">
+      <i class="ri-error-warning-fill payment-icon"></i>
+      <h1 class="payment-title">Payment Cancelled</h1>
+      <p class="payment-message">Your payment has been cancelled. If you had any issues, feel free to try again or reach out to our customer support.</p>
+      <a href="index.html" class="payment-button">
+        Go Back Home <i class="ri-arrow-right-line"></i>
+      </a>
+    </div>
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="footer section">
+    <p class="footer__copy">&#169; Fyne Green. All rights reserved</p>
+  </footer>
+</body>
+</html>

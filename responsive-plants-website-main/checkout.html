@@ -1,0 +1,510 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="shortcut icon" href="assets/img/favicon.png" type="image/x-icon">
+  <link href="https://cdn.jsdelivr.net/npm/remixicon@2.5.0/fonts/remixicon.css" rel="stylesheet">
+  <title>Secure Checkout - Powered by Stripe (Simulated)</title>
+  <style>
+    :root {
+      --stripe-bg: #f8f9fa;
+      --stripe-text: #30313d;
+      --stripe-label: #6b7c93;
+      --stripe-border: #e6ebf1;
+      --stripe-focus: #80c2f6;
+      --stripe-btn-bg: #007bff;
+      --stripe-btn-hover: #0056b3;
+      --stripe-success-color: #24b47e;
+      --font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: var(--font-family);
+      color: var(--stripe-text);
+      background-color: var(--stripe-bg);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+      padding: 1.5rem;
+    }
+
+    .checkout-wrapper {
+      background: #ffffff;
+      width: 100%;
+      max-width: 900px;
+      border-radius: 12px;
+      box-shadow: 0 50px 100px -20px rgba(50, 50, 93, 0.12), 0 30px 60px -30px rgba(0, 0, 0, 0.15);
+      display: grid;
+      grid-template-columns: 1fr 1.1fr;
+      overflow: hidden;
+    }
+
+    @media (max-width: 768px) {
+      .checkout-wrapper {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    /* Left Panel - Order Summary */
+    .summary-panel {
+      background-color: #fcfcfd;
+      padding: 3rem 2.5rem;
+      border-right: 1px solid var(--stripe-border);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .brand-section {
+      display: flex;
+      align-items: center;
+      column-gap: 0.5rem;
+      color: #6b7c93;
+      font-size: 0.95rem;
+      font-weight: 600;
+      margin-bottom: 2.5rem;
+    }
+
+    .brand-section i {
+      color: #10b981;
+      font-size: 1.2rem;
+    }
+
+    .back-btn {
+      color: #6b7c93;
+      text-decoration: none;
+      font-size: 0.85rem;
+      display: inline-flex;
+      align-items: center;
+      column-gap: 0.35rem;
+      transition: color 0.2s;
+    }
+
+    .back-btn:hover {
+      color: var(--stripe-text);
+    }
+
+    .order-title {
+      font-size: 1.1rem;
+      color: #6b7c93;
+      margin-bottom: 0.5rem;
+    }
+
+    .total-amount {
+      font-size: 2.5rem;
+      font-weight: 700;
+      color: var(--stripe-text);
+      margin-bottom: 2rem;
+    }
+
+    .items-list {
+      flex-grow: 1;
+      overflow-y: auto;
+      max-height: 250px;
+      margin-bottom: 2rem;
+      padding-right: 0.5rem;
+    }
+
+    .items-list::-webkit-scrollbar {
+      width: 4px;
+    }
+
+    .items-list::-webkit-scrollbar-thumb {
+      background: #e6ebf1;
+      border-radius: 4px;
+    }
+
+    .item-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 0.75rem 0;
+      border-bottom: 1px solid #f1f3f7;
+    }
+
+    .item-info {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .item-name {
+      font-weight: 600;
+      font-size: 0.95rem;
+      color: var(--stripe-text);
+    }
+
+    .item-qty {
+      font-size: 0.8rem;
+      color: #90a4ae;
+      margin-top: 0.15rem;
+    }
+
+    .item-price {
+      font-weight: 600;
+      font-size: 0.95rem;
+      color: var(--stripe-text);
+    }
+
+    .summary-footer {
+      border-top: 1px solid var(--stripe-border);
+      padding-top: 1.5rem;
+    }
+
+    .summary-footer-row {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.9rem;
+      color: #6b7c93;
+      margin-bottom: 0.5rem;
+    }
+
+    .summary-footer-row.grand-total {
+      font-size: 1.1rem;
+      font-weight: 700;
+      color: var(--stripe-text);
+      margin-top: 0.5rem;
+    }
+
+    /* Right Panel - Form details */
+    .form-panel {
+      padding: 3rem 2.5rem;
+      background: #ffffff;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+
+    .stripe-badge-wrapper {
+      display: flex;
+      align-items: center;
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: #525f7f;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      margin-bottom: 1.5rem;
+    }
+
+    .stripe-badge-wrapper i {
+      color: #556cd6;
+      font-size: 1rem;
+      margin-right: 0.35rem;
+    }
+
+    .form-title {
+      font-size: 1.4rem;
+      font-weight: 700;
+      margin-bottom: 1.5rem;
+    }
+
+    .form-group {
+      margin-bottom: 1.25rem;
+    }
+
+    .form-group label {
+      display: block;
+      font-size: 0.85rem;
+      font-weight: 500;
+      color: #525f7f;
+      margin-bottom: 0.4rem;
+    }
+
+    .form-input {
+      width: 100%;
+      padding: 0.75rem 0.9rem;
+      border: 1px solid var(--stripe-border);
+      border-radius: 6px;
+      font-size: 0.95rem;
+      outline: none;
+      transition: all 0.15s ease;
+      background-color: #fbfbfb;
+    }
+
+    .form-input:focus {
+      border-color: #556cd6;
+      background-color: #ffffff;
+      box-shadow: 0 1px 3px rgba(50, 50, 93, 0.05), 0 1px 0 rgba(0, 0, 0, 0.02), 0 0 0 3px rgba(85, 108, 214, 0.15);
+    }
+
+    .card-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      column-gap: 1rem;
+    }
+
+    .simulated-info {
+      background: #eef2f6;
+      border-radius: 6px;
+      padding: 0.75rem;
+      font-size: 0.75rem;
+      color: #4a5568;
+      display: flex;
+      align-items: flex-start;
+      column-gap: 0.5rem;
+      margin-bottom: 1.5rem;
+      line-height: 1.4;
+    }
+
+    .simulated-info i {
+      color: #556cd6;
+      font-size: 0.95rem;
+      margin-top: 0.1rem;
+    }
+
+    .pay-button {
+      width: 100%;
+      background-color: #556cd6;
+      color: white;
+      border: none;
+      padding: 0.9rem;
+      font-size: 1rem;
+      font-weight: 600;
+      border-radius: 6px;
+      cursor: pointer;
+      box-shadow: 0 4px 6px rgba(50, 50, 93, 0.11), 0 1px 3px rgba(0, 0, 0, 0.08);
+      transition: all 0.15s ease;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      column-gap: 0.5rem;
+    }
+
+    .pay-button:hover {
+      background-color: #43458b;
+      transform: translateY(-1px);
+      box-shadow: 0 7px 14px rgba(50, 50, 93, 0.1), 0 3px 6px rgba(0, 0, 0, 0.08);
+    }
+
+    .pay-button:active {
+      transform: translateY(1px);
+    }
+
+    .cancel-link {
+      display: block;
+      text-align: center;
+      color: #6b7c93;
+      text-decoration: none;
+      font-size: 0.85rem;
+      margin-top: 1.25rem;
+      transition: color 0.15s;
+    }
+
+    .cancel-link:hover {
+      color: #333;
+    }
+
+    /* Loading Spinner */
+    .spinner {
+      border: 3px solid rgba(255, 255, 255, 0.3);
+      border-top: 3px solid #ffffff;
+      border-radius: 50%;
+      width: 18px;
+      height: 18px;
+      animation: spin 0.8s linear infinite;
+      display: none;
+    }
+
+    @keyframes spin {
+      0% { transform: rotate(0deg); }
+      100% { transform: rotate(360deg); }
+    }
+
+    /* Error and Alerts */
+    .validation-error {
+      color: #e53e3e;
+      font-size: 0.75rem;
+      margin-top: 0.25rem;
+      display: none;
+    }
+  </style>
+</head>
+<body>
+  <div class="checkout-wrapper">
+    <!-- Left panel -->
+    <div class="summary-panel">
+      <div>
+        <div class="brand-section">
+          <i class="ri-leaf-line"></i> Fyne Green Store
+        </div>
+        <a href="index.html" class="back-btn">
+          <i class="ri-arrow-left-line"></i> Back to shop
+        </a>
+      </div>
+
+      <div style="margin-top: 2rem;">
+        <p class="order-title">Pay Fyne Green</p>
+        <div class="total-amount">$<span id="amount-val">0.00</span></div>
+
+        <div class="items-list" id="items-list">
+          <!-- Dynamically populated -->
+        </div>
+      </div>
+
+      <div class="summary-footer">
+        <div class="summary-footer-row">
+          <span>Subtotal</span>
+          <span>$<span id="subtotal-val">0.00</span></span>
+        </div>
+        <div class="summary-footer-row">
+          <span>Shipping</span>
+          <span>Free</span>
+        </div>
+        <div class="summary-footer-row grand-total">
+          <span>Total due</span>
+          <span>$<span id="grandtotal-val">0.00</span></span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Right panel -->
+    <div class="form-panel">
+      <div class="stripe-badge-wrapper">
+        <i class="ri-shield-check-line"></i> Test Checkout
+      </div>
+
+      <h2 class="form-title">Payment details</h2>
+
+      <div class="simulated-info">
+        <i class="ri-information-line"></i>
+        <div>
+          <strong>Test Card Mode:</strong> You can enter any credit card info. Use card <strong>4242 4242 4242 4242</strong> to simulate a successful payment.
+        </div>
+      </div>
+
+      <form id="payment-form">
+        <div class="form-group">
+          <label for="email">Email</label>
+          <input type="email" id="email" class="form-input" placeholder="you@example.com" required>
+        </div>
+
+        <div class="form-group">
+          <label for="card-holder">Cardholder Name</label>
+          <input type="text" id="card-holder" class="form-input" placeholder="Jane Doe" required>
+        </div>
+
+        <div class="form-group">
+          <label for="card-number">Card Number</label>
+          <input type="text" id="card-number" class="form-input" placeholder="4242 4242 4242 4242" required maxlength="19">
+          <div class="validation-error" id="card-error">Please enter a valid card number.</div>
+        </div>
+
+        <div class="card-row">
+          <div class="form-group">
+            <label for="expiry">Expires</label>
+            <input type="text" id="expiry" class="form-input" placeholder="MM/YY" required maxlength="5">
+          </div>
+          <div class="form-group">
+            <label for="cvc">CVC</label>
+            <input type="text" id="cvc" class="form-input" placeholder="123" required maxlength="4">
+          </div>
+        </div>
+
+        <button type="submit" class="pay-button" id="pay-btn">
+          <div class="spinner" id="btn-spinner"></div>
+          <span id="btn-text">Pay $<span id="btn-amount-val">0.00</span></span>
+        </button>
+      </form>
+
+      <a href="cancel.html" class="cancel-link">Cancel payment</a>
+    </div>
+  </div>
+
+  <script>
+    // Parse URL params
+    const params = new URLSearchParams(window.location.search);
+    const total = params.get('total') || '0.00';
+    const itemsParam = params.get('items');
+    
+    // Set amounts
+    document.getElementById('amount-val').innerText = total;
+    document.getElementById('subtotal-val').innerText = total;
+    document.getElementById('grandtotal-val').innerText = total;
+    document.getElementById('btn-amount-val').innerText = total;
+
+    // Populate items list
+    if (itemsParam) {
+      try {
+        const items = JSON.parse(decodeURIComponent(itemsParam));
+        const listContainer = document.getElementById('items-list');
+        
+        items.forEach(item => {
+          const row = document.createElement('div');
+          row.classList.add('item-row');
+          row.innerHTML = `
+            <div class="item-info">
+              <span class="item-name">${item.name}</span>
+              <span class="item-qty">Qty ${item.quantity}</span>
+            </div>
+            <span class="item-price">$${(item.price * item.quantity).toFixed(2)}</span>
+          `;
+          listContainer.appendChild(row);
+        });
+      } catch (e) {
+        console.error("Error parsing cart items:", e);
+      }
+    }
+
+    // Format card number with spaces
+    const cardInput = document.getElementById('card-number');
+    cardInput.addEventListener('input', (e) => {
+      let value = e.target.value.replace(/\s+/g, '').replace(/[^0-9]/gi, '');
+      let formatted = '';
+      for (let i = 0; i < value.length; i++) {
+        if (i > 0 && i % 4 === 0) formatted += ' ';
+        formatted += value[i];
+      }
+      e.target.value = formatted;
+    });
+
+    // Format expiry with slash
+    const expiryInput = document.getElementById('expiry');
+    expiryInput.addEventListener('input', (e) => {
+      let value = e.target.value.replace(/\D/g, '');
+      if (value.length > 2) {
+        e.target.value = value.substring(0, 2) + '/' + value.substring(2, 4);
+      } else {
+        e.target.value = value;
+      }
+    });
+
+    // Handle payment simulation
+    const form = document.getElementById('payment-form');
+    const payBtn = document.getElementById('pay-btn');
+    const spinner = document.getElementById('btn-spinner');
+    const btnText = document.getElementById('btn-text');
+
+    form.addEventListener('submit', (e) => {
+      e.preventDefault();
+      
+      // Perform simple validation
+      const cardNumber = cardInput.value.replace(/\s+/g, '');
+      if (cardNumber.length < 12) {
+        document.getElementById('card-error').style.display = 'block';
+        return;
+      } else {
+        document.getElementById('card-error').style.display = 'none';
+      }
+
+      // Disable button and show spinner
+      payBtn.disabled = true;
+      payBtn.style.opacity = '0.85';
+      spinner.style.display = 'block';
+      btnText.innerText = 'Processing Payment...';
+
+      // Simulate network request delay (1.5 seconds)
+      setTimeout(() => {
+        // Redirect to success
+        window.location.href = 'success.html?mock_paid=true';
+      }, 1800);
+    });
+  </script>
+</body>
+</html>

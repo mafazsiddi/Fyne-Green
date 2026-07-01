@@ -1,0 +1,15 @@
+# Exclude legacy PHP and zip backups (Required Files Only)
+/plant nursery/
+*.zip
+
+# Node dependencies
+node_modules/
+dist/
+
+# Environment files
+.env
+.env.local
+
+# OS files
+.DS_Store
+Thumbs.db

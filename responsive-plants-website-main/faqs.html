@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <!-- Favicon -->
+  <link rel="shortcut icon" href="assets/img/favicon.png" type="image/x-icon">
+  <!-- Remix Icons -->
+  <link href="https://cdn.jsdelivr.net/npm/remixicon@2.5.0/fonts/remixicon.css" rel="stylesheet">
+  <!-- CSS -->
+  <link rel="stylesheet" href="assets/css/styles.css">
+  <title>Fyne Green - FAQs</title>
+</head>
+<body>
+  <!-- HEADER -->
+  <header class="header" id="header">
+    <nav class="nav container">
+      <a href="home.html" class="nav__logo">
+        <i class="ri-leaf-line nav__logo-icon"></i> Fyne Green
+      </a>
+      <div class="nav__menu" id="nav-menu">
+        <ul class="nav__list">
+          <li class="nav__item"><a href="home.html" class="nav__link">Home</a></li>
+          <li class="nav__item"><a href="about.html" class="nav__link">About</a></li>
+          <li class="nav__item"><a href="products.html" class="nav__link">Products</a></li>
+          <li class="nav__item"><a href="faqs.html" class="nav__link active-link">FAQs</a></li>
+          <li class="nav__item"><a href="contact.html" class="nav__link">Contact Us</a></li>
+        </ul>
+        <div class="nav__close" id="nav-close">
+          <i class="ri-close-line"></i>
+        </div>
+      </div>
+      <div class="nav__btns">
+        <i class="ri-shopping-cart-line cart-icon" id="cart-icon"></i>
+        <div class="cart" id="cart">
+          <h2 class="cart-title">Your Cart</h2>
+          <div class="cart-content"></div>
+          <div class="cart-footer">
+            <h3>Total: $<span id="cart-total">0.00</span></h3>
+            <form action="/checkout" method="POST">
+              <button class="cart-checkout" id="checkout">Checkout</button>
+            </form>
+          </div>
+          <i class="ri-close-line cart-close" id="cart-close"></i>
+        </div>
+      </div>
+      <div class="nav__btns">
+        <i class="ri-moon-line change-theme" id="theme-button"></i>
+        <div class="nav__toggle" id="nav-toggle">
+          <i class="ri-menu-line"></i>
+        </div>
+      </div>
+    </nav>
+  </header>
+
+  <!-- MAIN CONTENT: FAQs SECTION -->
+  <main class="main">
+    <section class="questions section" id="faqs">
+      <h2 class="section__title-center questions__title container">
+        Some common questions <br> were often asked
+      </h2>
+      <div class="questions__container container grid">
+        <div class="questions__group">
+          <div class="questions__item">
+            <header class="questions__header">
+              <i class="ri-add-line questions__icon"></i>
+              <h3 class="questions__item-title">
+                My flowers are falling off or dying?
+              </h3>
+            </header>
+            <div class="questions__content">
+              <p class="questions__description">
+                Plants are an easy way to add color and transform your space. Choosing the right plant is key.
+              </p>
+            </div>
+          </div>
+          <div class="questions__item">
+            <header class="questions__header">
+              <i class="ri-add-line questions__icon"></i>
+              <h3 class="questions__item-title">
+                What causes leaves to become pale?
+              </h3>
+            </header>
+            <div class="questions__content">
+              <p class="questions__description">
+                Poor lighting, incorrect watering, or nutrient deficiencies can cause leaves to lose color.
+              </p>
+            </div>
+          </div>
+          <div class="questions__item">
+            <header class="questions__header">
+              <i class="ri-add-line questions__icon"></i>
+              <h3 class="questions__item-title">
+                What causes brown crispy leaves?
+              </h3>
+            </header>
+            <div class="questions__content">
+              <p class="questions__description">
+                Overexposure to direct sunlight or underwatering might lead to brown, crispy leaves.
+              </p>
+            </div>
+          </div>
+        </div>
+        <div class="questions__group">
+          <div class="questions__item">
+            <header class="questions__header">
+              <i class="ri-add-line questions__icon"></i>
+              <h3 class="questions__item-title">
+                How do I choose a plant?
+              </h3>
+            </header>
+            <div class="questions__content">
+              <p class="questions__description">
+                Consider your home's lighting, space, and your maintenance routine when choosing a plant.
+              </p>
+            </div>
+          </div>
+          <div class="questions__item">
+            <header class="questions__header">
+              <i class="ri-add-line questions__icon"></i>
+              <h3 class="questions__item-title">
+                How do I change the pots?
+              </h3>
+            </header>
+            <div class="questions__content">
+              <p class="questions__description">
+                Gently remove the plant, trim any roots if necessary, and place it in a new pot with fresh soil.
+              </p>
+            </div>
+          </div>
+          <div class="questions__item">
+            <header class="questions__header">
+              <i class="ri-add-line questions__icon"></i>
+              <h3 class="questions__item-title">
+                Why are gnats flying around my plant?
+              </h3>
+            </header>
+            <div class="questions__content">
+              <p class="questions__description">
+                Gnats usually indicate overwatering and decaying organic matter in the soil.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="footer section">
+    <div class="footer__container container grid">
+      <div class="footer__content">
+        <a href="home.html" class="footer__logo">
+          <i class="ri-leaf-line footer__logo-icon"></i> Fyne Green
+        </a>
+        <h3 class="footer__title">
+          Subscribe to our newsletter <br> to stay update
+        </h3>
+        <div class="footer__subscribe">
+          <input type="email" placeholder="Enter your email" class="footer__input">
+          <button class="button button--flex footer__button">
+            Subscribe <i class="ri-arrow-right-up-line button__icon"></i>
+          </button>
+        </div>
+      </div>
+      <div class="footer__content">
+        <h3 class="footer__title">Our Address</h3>
+        <ul class="footer__data">
+          <li class="footer__information">#22 Fyne Green</li>
+          <li class="footer__information">Bhatkal - 581320</li>
+          <li class="footer__information">+91 9986242791</li>
+        </ul>
+      </div>
+      <div class="footer__content">
+        <h3 class="footer__title">Contact Us</h3>
+        <ul class="footer__data">
+          <li class="footer__information">+91 9986242791</li>
+          <div class="footer__social">
+            <a href="https://www.facebook.com/" class="footer__social-link">
+              <i class="ri-facebook-fill"></i>
+            </a>
+            <a href="https://www.instagram.com/" class="footer__social-link">
+              <i class="ri-instagram-line"></i>
+            </a>
+            <a href="https://twitter.com/" class="footer__social-link">
+              <i class="ri-twitter-fill"></i>
+            </a>
+          </div>
+        </ul>
+      </div>
+      <div class="footer__content">
+        <h3 class="footer__title">We accept all credit cards</h3>
+        <div class="footer__cards">
+          <img src="assets/img/card1.png" alt="Card 1" class="footer__card">
+          <img src="assets/img/card2.png" alt="Card 2" class="footer__card">
+          <img src="assets/img/card3.png" alt="Card 3" class="footer__card">
+          <img src="assets/img/card4.png" alt="Card 4" class="footer__card">
+        </div>
+      </div>
+    </div>
+    <p class="footer__copy">&#169; Fyne Green. All rights reserved</p>
+  </footer>
+
+  <!-- SCROLL UP -->
+  <a href="#" class="scrollup" id="scroll-up">
+    <i class="ri-arrow-up-fill scrollup__icon"></i>
+  </a>
+  <!-- SCROLL REVEAL -->
+  <script src="assets/js/scrollreveal.min.js"></script>
+  <!-- MAIN JS -->
+  <script src="assets/js/main.js"></script>
+</body>
+</html>
