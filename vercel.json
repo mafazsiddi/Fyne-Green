@@ -16,7 +16,7 @@
       "dest": "backend/stripe.js"
     },
     {
-      "src": "/(success.html|cancel.html|checkout.html|index.html|home.html|about.html|products.html|contact.html|faqs.html)",
+      "src": "/(success.html|cancel.html|checkout.html|index.html|home.html|about.html|products.html|contact.html|faqs.html|scanner.html)",
       "dest": "responsive-plants-website-main/$1"
     },
     {

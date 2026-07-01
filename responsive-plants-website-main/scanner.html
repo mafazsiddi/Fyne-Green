@@ -1,0 +1,600 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <!--=============== FAVICON ===============-->
+  <link rel="shortcut icon" href="assets/img/favicon.png" type="image/x-icon">
+
+  <!--=============== REMIX ICONS ===============-->
+  <link href="https://cdn.jsdelivr.net/npm/remixicon@2.5.0/fonts/remixicon.css" rel="stylesheet">
+
+  <!--=============== CSS ===============-->
+  <link rel="stylesheet" href="assets/css/styles.css">
+
+  <title>AI Plant Scanner - Fyne Green</title>
+
+  <style>
+    /* Scoped Scanner Layout Styles */
+    .scanner-section {
+      padding: 6.5rem 0 4rem; /* Adjusted for navigation offset */
+    }
+
+    .scanner-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 3rem;
+      align-items: center;
+      justify-content: center;
+    }
+
+    @media screen and (min-width: 768px) {
+      .scanner-grid {
+        grid-template-columns: 1.2fr 1fr;
+      }
+    }
+
+    .scanner-intro {
+      text-align: left;
+    }
+
+    .scanner-subtitle {
+      font-size: var(--small-font-size);
+      color: var(--first-color);
+      text-transform: uppercase;
+      font-weight: 700;
+      letter-spacing: 1px;
+      margin-bottom: 0.75rem;
+      display: block;
+    }
+
+    .scanner-title {
+      font-size: var(--h1-font-size);
+      color: var(--title-color);
+      margin-bottom: 1.5rem;
+      line-height: 1.2;
+    }
+
+    .scanner-description {
+      font-size: var(--normal-font-size);
+      color: var(--text-color);
+      margin-bottom: 2rem;
+      line-height: 1.6;
+    }
+
+    .step-list {
+      display: flex;
+      flex-direction: column;
+      row-gap: 1.25rem;
+    }
+
+    .step-item {
+      display: flex;
+      column-gap: 1rem;
+      align-items: flex-start;
+    }
+
+    .step-num {
+      background-color: var(--first-color-lighten);
+      color: var(--first-color);
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      font-weight: 700;
+      font-size: 0.9rem;
+      flex-shrink: 0;
+    }
+
+    .step-text {
+      font-size: var(--small-font-size);
+      color: var(--text-color);
+      line-height: 1.4;
+      padding-top: 4px;
+    }
+
+    /* Video Wrapper & Overlay */
+    .video-wrapper {
+      position: relative;
+      width: 100%;
+      max-width: 420px;
+      height: 360px;
+      border-radius: 1.5rem;
+      overflow: hidden;
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.1);
+      border: 4px solid var(--container-color);
+      background-color: #000;
+      margin: 0 auto;
+    }
+
+    #camera-feed {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .scan-overlay {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(16, 185, 129, 0.08);
+      display: none;
+      z-index: 5;
+    }
+
+    .scan-overlay.active {
+      display: block;
+    }
+
+    .scan-line {
+      width: 100%;
+      height: 4px;
+      background: var(--first-color);
+      box-shadow: 0 0 15px var(--first-color), 0 0 30px var(--first-color);
+      position: absolute;
+      top: 0;
+      animation: scan 2.5s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+    }
+
+    @keyframes scan {
+      0% { top: 0; opacity: 0; }
+      10% { opacity: 1; }
+      90% { opacity: 1; }
+      100% { top: 100%; opacity: 0; }
+    }
+
+    .scan-btn-container {
+      display: flex;
+      justify-content: center;
+      margin-top: 1.5rem;
+    }
+
+    .scan-btn {
+      display: inline-flex;
+      align-items: center;
+      column-gap: .5rem;
+      background-color: var(--first-color);
+      color: #FFF;
+      padding: 1rem 2.25rem;
+      border-radius: .5rem;
+      font-weight: var(--font-medium);
+      border: none;
+      cursor: pointer;
+      box-shadow: 0 8px 20px rgba(16, 185, 129, 0.2);
+      transition: .3s;
+    }
+
+    .scan-btn:hover {
+      background-color: var(--first-color-alt);
+      transform: translateY(-2px);
+    }
+
+    .scan-btn:disabled {
+      background-color: var(--text-color-light);
+      cursor: not-allowed;
+      transform: none;
+    }
+
+    /* Bottom Results Panel */
+    .results-card {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      width: 100%;
+      max-height: 80vh;
+      overflow-y: auto;
+      background-color: var(--container-color);
+      border-top: 2px solid var(--first-color-lighten);
+      border-radius: 2rem 2rem 0 0;
+      padding: 2.5rem 2rem;
+      transform: translateY(100%);
+      transition: transform 0.4s cubic-bezier(0.2, 0.8, 0.2, 1);
+      z-index: 1010; /* Above navbar when active */
+      box-shadow: 0 -10px 40px rgba(0, 0, 0, 0.1);
+    }
+
+    .results-card.show {
+      transform: translateY(0);
+    }
+
+    .close-btn {
+      position: absolute;
+      top: 1.25rem;
+      right: 1.5rem;
+      background: var(--first-color-lighten);
+      border: none;
+      color: var(--first-color);
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      font-size: 1.2rem;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: .3s;
+    }
+
+    .close-btn:hover {
+      background: var(--first-color);
+      color: #FFF;
+    }
+
+    .result-header {
+      margin-bottom: 1.5rem;
+    }
+
+    #plant-name {
+      font-size: var(--h2-font-size);
+      color: var(--first-color);
+      margin-bottom: 0.25rem;
+    }
+
+    .scientific-name {
+      font-size: var(--small-font-size);
+      color: var(--text-color-light);
+      font-style: italic;
+    }
+
+    .result-body {
+      display: flex;
+      flex-direction: column;
+      row-gap: 1.5rem;
+    }
+
+    .info-section h3 {
+      font-size: var(--normal-font-size);
+      color: var(--title-color);
+      margin-bottom: 0.5rem;
+      font-weight: var(--font-semi-bold);
+    }
+
+    .info-section p {
+      font-size: var(--small-font-size);
+      color: var(--text-color);
+      line-height: 1.6;
+    }
+
+    .care-card {
+      background: var(--first-color-lighten);
+      border-left: 4px solid var(--first-color);
+      padding: 1rem;
+      border-radius: 0 0.5rem 0.5rem 0;
+      color: var(--first-color);
+    }
+
+    /* Spinner loader */
+    .spinner {
+      animation: rotate 2s linear infinite;
+      width: 20px;
+      height: 20px;
+      margin-left: 8px;
+      display: inline-block;
+    }
+    .path {
+      stroke: #fff;
+      stroke-linecap: round;
+      animation: dash 1.5s ease-in-out infinite;
+    }
+    @keyframes rotate { 100% { transform: rotate(360deg); } }
+    @keyframes dash {
+      0% { stroke-dasharray: 1, 150; stroke-dashoffset: 0; }
+      50% { stroke-dasharray: 90, 150; stroke-dashoffset: -35; }
+      100% { stroke-dasharray: 90, 150; stroke-dashoffset: -124; }
+    }
+  </style>
+</head>
+<body>
+  <!--==================== HEADER ====================-->
+  <header class="header" id="header">
+    <nav class="nav container">
+      <a href="index.html" class="nav__logo">
+        <i class="ri-leaf-line nav__logo-icon"></i> Fyne Green
+      </a>
+
+      <div class="nav__menu" id="nav-menu">
+        <ul class="nav__list">
+          <li class="nav__item">
+            <a href="index.html#home" class="nav__link">Home</a>
+          </li>
+          <li class="nav__item">
+            <a href="index.html#about" class="nav__link">About</a>
+          </li>
+          <li class="nav__item">
+            <a href="products.html" class="nav__link">Products</a>
+          </li>
+          <li class="nav__item">
+            <a href="scanner.html" class="nav__link active-link">AI Scanner</a>
+          </li>
+          <li class="nav__item">
+            <a href="faqs.html" class="nav__link">FAQs</a>
+          </li>
+          <li class="nav__item">
+            <a href="contact.html" class="nav__link">Contact Us</a>
+          </li>
+        </ul>
+
+        <div class="nav__close" id="nav-close">
+          <i class="ri-close-line"></i>
+        </div>
+      </div>
+
+      <div class="nav__btns">
+        <i class="ri-shopping-cart-line cart-icon" id="cart-icon"></i>
+        <div class="cart" id="cart">
+          <h2 class="cart-title">Your Cart</h2>
+          <div class="cart-content"></div>
+          <div class="cart-footer">
+            <h3>Total: $<span id="cart-total">0.00</span></h3>
+            <form action="/checkout" method="POST">
+              <button class="cart-checkout" id="checkout">Checkout</button>
+            </form>
+          </div>
+          <i class="ri-close-line cart-close" id="cart-close"></i>
+        </div>
+      </div>
+
+      <div class="nav__btns">
+        <!-- Theme change button -->
+        <i class="ri-moon-line change-theme" id="theme-button"></i>
+
+        <div class="nav__toggle" id="nav-toggle">
+          <i class="ri-menu-line"></i>
+        </div>
+      </div>
+    </nav>
+  </header>
+
+  <!--==================== MAIN CONTENT ====================-->
+  <main class="main">
+    <section class="scanner-section section container">
+      <div class="scanner-grid">
+        <!-- Description Left side -->
+        <div class="scanner-intro">
+          <span class="scanner-subtitle">Smart Identification</span>
+          <h1 class="scanner-title">Lumina AI <br> Plant Scanner</h1>
+          <p class="scanner-description">
+            Bring advanced artificial intelligence right to your garden. Instantly identify plant types, diseases, and receive custom watering & care guidelines from our offline-ready botanical neural model.
+          </p>
+
+          <div class="step-list">
+            <div class="step-item">
+              <div class="step-num">1</div>
+              <div class="step-text">Allow camera permissions when prompted.</div>
+            </div>
+            <div class="step-item">
+              <div class="step-num">2</div>
+              <div class="step-text">Center the plant leaf inside the viewfinder box.</div>
+            </div>
+            <div class="step-item">
+              <div class="step-num">3</div>
+              <div class="step-text">Press <strong>Scan Plant</strong> and explore detailed botanical metrics instantly.</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Camera Right side -->
+        <div class="scanner-camera">
+          <div class="video-wrapper">
+            <video id="camera-feed" autoplay playsinline></video>
+            <div class="scan-overlay" id="scan-overlay">
+              <div class="scan-line"></div>
+            </div>
+          </div>
+
+          <div class="scan-btn-container">
+            <button id="scan-btn" class="scan-btn">
+              <span class="btn-text">Scan Plant</span>
+              <span class="btn-loader" style="display: none;">
+                <svg class="spinner" viewBox="0 0 50 50">
+                  <circle class="path" cx="25" cy="25" r="20" fill="none" stroke-width="5"></circle>
+                </svg>
+              </span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Results Bottom Sheet -->
+    <div id="results-card" class="results-card">
+      <button class="close-btn" id="close-btn">&times;</button>
+      <div class="result-header">
+        <h2 id="plant-name">Lyrata Fig</h2>
+        <span id="scientific-name" class="scientific-name">Ficus lyrata</span>
+      </div>
+      <div class="result-body">
+        <div class="info-section">
+          <h3>Botanical Description</h3>
+          <p id="plant-description">The Ficus lyrata, commonly known as the fiddle-leaf fig, is a species of flowering plant in the mulberry and fig family Moraceae. It is native to western Africa, growing in lowland tropical rainforests.</p>
+        </div>
+        <div class="info-section">
+          <h3>Custom Care Tips</h3>
+          <div class="care-card">
+            <p id="plant-care">Water thoroughly when the top inch of soil is dry. Needs bright, indirect light and leaves should be cleaned periodically to remove dust.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <!--==================== FOOTER ====================-->
+  <footer class="footer section">
+    <div class="footer__container container grid">
+      <div class="footer__content">
+        <a href="index.html" class="footer__logo">
+          <i class="ri-leaf-line footer__logo-icon"></i> Fyne Green
+        </a>
+        <h3 class="footer__title">
+          Subscribe to our newsletter <br> to stay update
+        </h3>
+        <div class="footer__subscribe">
+          <input type="email" placeholder="Enter your email" class="footer__input">
+          <button class="button button--flex footer__button">
+            Subscribe <i class="ri-arrow-right-up-line button__icon"></i>
+          </button>
+        </div>
+      </div>
+
+      <div class="footer__content">
+        <h3 class="footer__title">Our Address</h3>
+        <ul class="footer__data">
+          <li class="footer__information">#22 Fyne Green</li>
+          <li class="footer__information">Bengaluru - 560001</li>
+          <li class="footer__information">+91 9986242791</li>
+        </ul>
+      </div>
+
+      <div class="footer__content">
+        <h3 class="footer__title">Contact Us</h3>
+        <ul class="footer__data">
+          <li class="footer__information">+91 9986242791</li>
+          <div class="footer__social">
+            <a href="https://www.facebook.com/" class="footer__social-link">
+              <i class="ri-facebook-fill"></i>
+            </a>
+            <a href="https://www.instagram.com/" class="footer__social-link">
+              <i class="ri-instagram-line"></i>
+            </a>
+            <a href="https://twitter.com/" class="footer__social-link">
+              <i class="ri-twitter-fill"></i>
+            </a>
+          </div>
+        </ul>
+      </div>
+
+      <div class="footer__content">
+        <h3 class="footer__title">We accept all credit cards</h3>
+        <div class="footer__cards">
+          <img src="assets/img/card1.png" alt="" class="footer__card">
+          <img src="assets/img/card2.png" alt="" class="footer__card">
+          <img src="assets/img/card3.png" alt="" class="footer__card">
+          <img src="assets/img/card4.png" alt="" class="footer__card">
+        </div>
+      </div>
+    </div>
+
+    <p class="footer__copy">&#169; Fyne Green. All rights reserved</p>
+  </footer>
+
+  <!--=============== SCROLL UP ===============-->
+  <a href="#" class="scrollup" id="scroll-up">
+    <i class="ri-arrow-up-fill scrollup__icon"></i>
+  </a>
+
+  <!--=============== MAIN JS ===============-->
+  <script src="assets/js/main.js"></script>
+
+  <!--=============== SCANNER SCRIPT ===============-->
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+        const video = document.getElementById('camera-feed');
+        const scanBtn = document.getElementById('scan-btn');
+        const btnText = scanBtn.querySelector('.btn-text');
+        const btnLoader = scanBtn.querySelector('.btn-loader');
+        const scanOverlay = document.getElementById('scan-overlay');
+        const resultsCard = document.getElementById('results-card');
+        const closeBtn = document.getElementById('close-btn');
+
+        // DOM Elements for results
+        const plantNameEl = document.getElementById('plant-name');
+        const scientificNameEl = document.getElementById('scientific-name');
+        const plantDescriptionEl = document.getElementById('plant-description');
+        const plantCareEl = document.getElementById('plant-care');
+
+        // Initialize Camera
+        async function initCamera() {
+            try {
+                const stream = await navigator.mediaDevices.getUserMedia({
+                    video: { facingMode: 'environment' }
+                });
+                video.srcObject = stream;
+            } catch (err) {
+                console.error('Error accessing camera:', err);
+                alert('Unable to access the camera. Please ensure you have granted camera permissions in your browser.');
+            }
+        }
+
+        // Capture frame from video
+        function captureFrame() {
+            const canvas = document.createElement('canvas');
+            canvas.width = video.videoWidth || 640;
+            canvas.height = video.videoHeight || 480;
+            const ctx = canvas.getContext('2d');
+            ctx.drawImage(video, 0, 0, canvas.width, canvas.height);
+            
+            return new Promise(resolve => {
+                canvas.toBlob(blob => resolve(blob), 'image/jpeg', 0.9);
+            });
+        }
+
+        // Handle Scan
+        async function scanPlant() {
+            // UI Loading State
+            scanBtn.disabled = true;
+            if (btnText) btnText.style.display = 'none';
+            if (btnLoader) btnLoader.style.display = 'inline-block';
+            scanOverlay.classList.add('active');
+            resultsCard.classList.remove('show');
+
+            try {
+                const imageBlob = await captureFrame();
+                
+                const formData = new FormData();
+                formData.append('file', imageBlob, 'capture.jpg');
+
+                const response = await fetch('https://lumina-4cu9.onrender.com/scan', {
+                    method: 'POST',
+                    body: formData
+                });
+
+                if (!response.ok) {
+                    throw new Error('Network response was not ok');
+                }
+
+                const data = await response.json();
+                
+                if (data.error) {
+                    alert('Error: ' + data.error);
+                    return;
+                }
+
+                // Populate Results
+                plantNameEl.textContent = data.common || 'Unknown Plant';
+                scientificNameEl.textContent = data.scientific || 'Species Unknown';
+                plantDescriptionEl.textContent = data.description || 'No description available for this plant.';
+                plantCareEl.textContent = data.care || 'No specific care instructions provided.';
+
+                // Show Results Card
+                resultsCard.classList.add('show');
+
+            } catch (error) {
+                console.error('Scanning error:', error);
+                alert('Error scanning the plant. Please make sure the scanning AI model is online.');
+            } finally {
+                // Reset UI
+                scanBtn.disabled = false;
+                if (btnText) btnText.style.display = 'inline-block';
+                if (btnLoader) btnLoader.style.display = 'none';
+                scanOverlay.classList.remove('active');
+            }
+        }
+
+        // Event Listeners
+        scanBtn.addEventListener('click', scanPlant);
+        
+        closeBtn.addEventListener('click', () => {
+            resultsCard.classList.remove('show');
+        });
+
+        // Start camera feed
+        initCamera();
+    });
+  </script>
+</body>
+</html>
