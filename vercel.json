@@ -1,0 +1,31 @@
+{
+  "version": 2,
+  "builds": [
+    {
+      "src": "backend/stripe.js",
+      "use": "@vercel/node"
+    },
+    {
+      "src": "responsive-plants-website-main/**",
+      "use": "@vercel/static"
+    }
+  ],
+  "routes": [
+    {
+      "src": "/checkout",
+      "dest": "backend/stripe.js"
+    },
+    {
+      "src": "/(success.html|cancel.html|checkout.html|index.html|home.html|about.html|products.html|contact.html|faqs.html)",
+      "dest": "responsive-plants-website-main/$1"
+    },
+    {
+      "src": "/assets/(.*)",
+      "dest": "responsive-plants-website-main/assets/$1"
+    },
+    {
+      "src": "/(.*)",
+      "dest": "responsive-plants-website-main/index.html"
+    }
+  ]
+}

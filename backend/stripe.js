@@ -76,3 +76,6 @@ app.listen(PORT, () => {
     console.log(`==================================================\n`);
 });
 
+// Export the app for serverless platforms like Vercel
+module.exports = app;
+
