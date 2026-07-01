@@ -248,7 +248,7 @@ the website, in dark theme
 
 /*=============== REUSABLE CSS CLASSES ===============*/
 .section{
-  padding: 5.5rem 0 1rem;
+  padding: 5.5rem 0 4rem;
 }
 
 .section__title,
@@ -1055,7 +1055,7 @@ the website, in dark theme
   }
 
   .section{
-    padding: 8rem 0 1rem;
+    padding: 8rem 0 3rem;
   }
   .section__title,
   .section__title-center{
